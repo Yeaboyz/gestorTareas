@@ -1,0 +1,55 @@
+:root{
+    --bg:#f6f7fb;
+    --card:#fff;
+    --accent:#4caf50;
+    --danger:#e53935;
+    --muted:#666;
+}
+
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:#222;
+    padding:20px;
+}
+
+.header{ text-align:center; margin-bottom:16px }
+.main{ max-width:1000px; margin:0 auto; display:grid; gap:16px; grid-template-columns: 360px 1fr }
+
+/* Responsive */
+@media (max-width:900px){
+    .main{ grid-template-columns: 1fr; }
+}
+
+form{ background:var(--card); padding:16px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.06) }
+label{ display:block; margin-bottom:8px; font-size:14px }
+input[type="text"], input[type="number"], select, input[type="search"]{
+    width:100%; padding:8px; margin-top:4px; border:1px solid #ddd; border-radius:6px;
+}
+
+.form-actions{ display:flex; gap:8px; margin-top:8px }
+button{ padding:10px 12px; border:0; border-radius:6px; cursor:pointer }
+#btnSubmit{ background:var(--accent); color:#fff; flex:1 }
+#btnCancelar{ background:#ccc; color:#111 }
+
+.controls{ display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.search{ flex:1; }
+.filters{ display:flex; gap:8px }
+
+.stats{ display:flex; gap:12px; flex-wrap:wrap }
+.stat-card{ background:var(--card); padding:12px; border-radius:8px; min-width:120px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,.04) }
+.stat-num{ font-size:20px; font-weight:700 }
+
+.lista .cards{ display:grid; gap:12px; margin-top:8px; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)) }
+
+.card{ background:var(--card); padding:12px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.06); position:relative }
+.card .meta{ font-size:13px; color:var(--muted); margin-bottom:8px }
+.card .actions{ display:flex; gap:8px; margin-top:8px }
+.card button{ flex:1; padding:8px }
+
+.estado.aprobado{ color:var(--accent); font-weight:700 }
+.estado.reprobado{ color:var(--danger); font-weight:700 }
+
+.msg{ min-height:20px; margin-bottom:8px; color:var(--danger) }

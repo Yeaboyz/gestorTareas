@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestor de Estudiantes</title>
+    <link rel="stylesheet" href="body {.css">
+    <script src="gestorTareas.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Gestión de Estudiantes</h1>
+    </header>
+
+    <main class="main">
+        <section class="form-section">
+            <form id="formEstudiante">
+                <h2 id="formTitle">Agregar estudiante</h2>
+                <div class="msg" id="formMsg" aria-live="polite"></div>
+
+                <label>
+                    Nombre completo
+                    <input type="text" id="nombre" required />
+                </label>
+
+                <label>
+                    Matrícula
+                    <input type="text" id="matricula" required />
+                </label>
+
+                <label>
+                    Carrera
+                    <select id="carrera" required>
+                        <option value="">-- Seleccionar --</option>
+                        <option>Ingeniería en Sistemas</option>
+                        <option>Ingeniería Industrial</option>
+                        <option>Lic. Administración</option>
+                        <option>Lic. Contaduría</option>
+                    </select>
+                </label>
+
+                <label>
+                    Semestre
+                    <input type="number" id="semestre" min="1" max="12" required />
+                </label>
+
+                <label>
+                    Calificación promedio
+                    <input type="number" id="calificacion" min="0" max="100" step="0.1" required />
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnSubmit">Guardar</button>
+                    <button type="button" id="btnCancelar">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="controls">
+            <div class="search">
+                <input id="searchName" type="search" placeholder="Buscar por nombre..." />
+            </div>
+
+            <div class="filters">
+                <select id="filterCarrera">
+                    <option value="">Todas las carreras</option>
+                    <option>Ingeniería en Sistemas</option>
+                    <option>Ingeniería Industrial</option>
+                    <option>Lic. Administración</option>
+                    <option>Lic. Contaduría</option>
+                </select>
+
+                <select id="filterEstado">
+                    <option value="">Todos</option>
+                    <option value="aprobado">Aprobados</option>
+                    <option value="reprobado">Reprobados</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-num" id="totalCount">0</div>
+                <div>Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="aprobadosCount">0</div>
+                <div>Aprobados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="reprobadosCount">0</div>
+                <div>Reprobados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="promedioGeneral">0</div>
+                <div>Promedio</div>
+            </div>
+        </section>
+
+        <section class="lista">
+            <h2>Lista de estudiantes</h2>
+            <div id="listaEstudiantes" class="cards"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <small>Práctica Final - CRUD - JavaScript puro</small>
+    </footer>
+</body>
+</html>
